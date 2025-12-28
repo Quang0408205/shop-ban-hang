@@ -1,0 +1,40 @@
+﻿@{
+    ViewBag.Title = "Đặt hàng thành công";
+}
+
+<div class="success-container">
+    <h2>🎉 Đặt hàng thành công!</h2>
+    <p>Cảm ơn bạn đã mua sắm tại cửa hàng chúng tôi.</p>
+    <p>Hóa đơn của bạn đã được ghi nhận và sẽ được xử lý trong thời gian sớm nhất.</p>
+    <a href="@Url.Action("Index", "SanPhams", new { area = "Users" })" class="btn btn-primary">Tiếp tục mua sắm</a>
+</div>
+
+<style>
+    .success-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+
+        .success-container h2 {
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        .success-container p {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .success-container .btn {
+            padding: 10px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            text-decoration: none;
+        }
+</style>

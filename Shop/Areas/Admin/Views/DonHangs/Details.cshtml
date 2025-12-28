@@ -1,0 +1,33 @@
+﻿@model Shop.Models.DonHang
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h3>📦 Chi tiết đơn #@Model.MaDonHang</h3>
+
+<p><b>Người nhận:</b> @Model.TenNguoiNhan</p>
+<p><b>SĐT:</b> @Model.SoDienThoai</p>
+<p><b>Địa chỉ:</b> @Model.DiaChiGiaoHang</p>
+<p><b>Trạng thái:</b> @Model.TrangThai</p>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Số lượng</th>
+            <th>Đơn giá</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ct in Model.ChiTietDonHang)
+        {
+            <tr>
+                <td>@ct.SanPham.TenSP</td>
+                <td>@ct.SoLuong</td>
+                <td>@string.Format("{0:N0} ₫", ct.DonGia)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Shop.Models.DonHang>
+
+@{
+    ViewBag.Title = "Đơn hàng của tôi";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">📦 Đơn hàng của tôi</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            Bạn chưa có đơn hàng nào.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>#@item.MaDonHang</td>
+                        <td>
+                            @(item.NgayDat.HasValue
+                                ? item.NgayDat.Value.ToString("dd/MM/yyyy HH:mm")
+                                : "")
+                        </td>
+                        <td class="text-danger fw-bold">
+                            @string.Format("{0:N0} ₫", item.TongTien)
+                        </td>
+                        <td>
+                            @if (item.TrangThai == "Chờ duyệt")
+                            {
+                                <span class="badge bg-warning text-dark">Chờ duyệt</span>
+                            }
+                            else if (item.TrangThai == "Đang giao")
+                            {
+                                <span class="badge bg-primary">Đang giao</span>
+                            }
+                            else if (item.TrangThai == "Hoàn tất")
+                            {
+                                <span class="badge bg-success">Hoàn tất</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Đã huỷ</span>
+                            }
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-info"
+                               href="@Url.Action("Details", "SanPhams", new { area="Users", id=item.MaDonHang })">
+                                Chi tiết
+                            </a>
+
+                            @if (item.TrangThai == "Chờ duyệt")
+                            {
+                                <a class="btn btn-sm btn-danger"
+                                   href="@Url.Action("CancelOrder", "SanPhams", new { area="Users", id=item.MaDonHang })"
+                                   onclick="return confirm('Bạn có chắc muốn huỷ đơn này?');">
+                                    Huỷ
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

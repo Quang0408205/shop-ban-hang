@@ -1,0 +1,54 @@
+﻿@model Shop.Models.SanPham
+
+@{
+    ViewBag.Title = "Delete Product";
+}
+<div class="form-container">
+<h3>Bạn có chắc muốn xóa sản phẩm này không?</h3>
+
+<div>
+    <h4>@Model.TenSP</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(m => m.DonGia)</dt>
+        <dd>@Html.DisplayFor(m => m.DonGia)</dd>
+
+        <dt>@Html.DisplayNameFor(m => m.SoLuong)</dt>
+        <dd>@Html.DisplayFor(m => m.SoLuong)</dd>
+
+        <dt>@Html.DisplayNameFor(m => m.HinhAnhChinh)</dt>
+        <dd>
+            <img src="@Url.Content("~/" + Model.HinhAnhChinh)" style="width:150px;" />
+        </dd>
+    </dl>
+
+    @using (Html.BeginForm("Delete", "SanPhams", new { area = "Admin" }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.MaSP)
+
+        <label>Số lượng muốn xóa:</label>
+        <input type="number" name="soLuongXoa" min="1" max="@Model.SoLuong" value="@Model.SoLuong" class="form-control" style="width:100px;" />
+
+        <input type="submit" value="Xóa" class="btn btn-danger" style="margin-top:10px;" />
+        @Html.ActionLink("Quay lại", "Index", "SanPhams", new { area = "Admin" }, new { @class = "btn btn-default", style = "margin-left:10px;" })
+    }
+</div>
+    </div>
+
+<style>
+    .form-container {
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 12px; /* bo 4 góc */
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* bóng đổ */
+    }
+
+        .form-container h4 {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+</style>

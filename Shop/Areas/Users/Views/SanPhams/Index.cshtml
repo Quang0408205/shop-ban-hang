@@ -1,0 +1,194 @@
+﻿@model PagedList.IPagedList<Shop.Models.SanPham>
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Shop";
+    var currentCategory = Request["danhmucID"];
+    var currentSearch = Request.QueryString["searchString"];
+}
+
+<style>
+
+    .category-menu {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 4px;
+        padding: 10px 0;
+        margin-bottom: 20px;
+    }
+
+        .category-menu h4 {
+            padding: 0 15px;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        .category-menu .list-group-item {
+            border: none;
+            padding: 8px 15px;
+            color: #333;
+            cursor: pointer;
+        }
+
+            .category-menu .list-group-item a {
+                color: inherit;
+                display: block;
+                text-decoration: none;
+            }
+
+            .category-menu .list-group-item:hover {
+                background: #f7f7f7;
+            }
+
+            .category-menu .list-group-item.active-cat {
+                background: #f39c12;
+                color: #fff;
+                font-weight: 600;
+            }
+
+    .category-search {
+        margin-top: 15px;
+    }
+
+        .category-search .form-control {
+            width: 100%;
+        }
+
+    @@media (max-width: 900px) {
+        .category-menu {
+            margin-bottom: 15px;
+        }
+    }
+
+    body {
+        background-color: #f2f2f2;
+    }
+
+    .single-product-area {
+        background-color: #f2f2f2;
+        padding: 30px 0;
+    }
+
+    .single-shop-product {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .single-shop-product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .single-shop-product img {
+            border-radius: 4px;
+        }
+
+        .single-shop-product h2 a {
+            color: #333;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+            .single-shop-product h2 a:hover {
+                color: #f39c12;
+            }
+
+    .product-carousel-price ins {
+        color: #e74c3c;
+        font-weight: bold;
+        font-size: 18px;
+    }
+</style>
+
+<div class="product-big-title-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="product-bit-title text-center">
+                    <h2>Sản Phẩm</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="single-product-area">
+    <div class="zigzag-bottom"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="category-menu">
+                    <h4>Danh mục</h4>
+                    <ul class="list-group">
+                        <li class="list-group-item @(string.IsNullOrEmpty(currentCategory) ? "active-cat" : "")">
+                            <a href="@Url.Action("Index", "SanPhams")">Tất cả</a>
+                        </li>
+                        @foreach (var cat in ViewBag.DanhMuc as List<Shop.Models.LoaiSanPham>)
+                        {
+                            var isActive = (currentCategory == cat.MaLoai.ToString()) ? "active-cat" : "";
+                            <li class="list-group-item @isActive">
+                                <a href="@Url.Action("Index", "SanPhams", new { danhmucID = cat.MaLoai, searchString = currentSearch })">
+                                    @cat.TenLoai
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    <div class="category-search">
+                        <form method="get" action="@Url.Action("Index", "SanPhams")">
+                            <input type="hidden" name="danhmucID" value="@currentCategory" />
+                            <input type="text" name="searchString" value="@(currentSearch ?? "")"
+                                   class="form-control" placeholder="Tìm sản phẩm..." />
+                            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Tìm</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Cột sản phẩm -->
+            <div class="col-md-9">
+                <div class="container-fluid">
+                    <div class="row">
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-md-4 col-sm-6">
+                                <div class="single-shop-product">
+                                    <div class="product-upper text-center" style="height:200px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                        <img src="@Url.Content("~/" + item.HinhAnhChinh)" alt="@item.TenSP" style="width:150px;height:auto;" />
+                                    </div>
+                                    <h2 class="text-center">
+                                        <a href="@Url.Action("Details","SanPhams" ,new { id = item.MaSP, area = "Users" })">
+                                            @item.TenSP
+                                        </a>
+                                    </h2>
+                                    <div class="product-carousel-price text-center">
+                                        <ins>@string.Format("{0:N0} ₫", item.DonGia)</ins>
+                                    </div>
+                                    <div class="product-option-shop text-center" style="margin-top:8px;">
+                                        <a class="add_to_cart_button btn btn-sm btn-success" data-quantity="1"
+                                           data-product_sku="" data-product_id="@item.MaSP" rel="nofollow" href="@Url.Action("Details","SanPhams", new {id = item.MaSP,area = "Users"})">
+                                            Details
+                                        </a>
+                                        <br />
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="row" style="margin-top:20px;">
+                        <div class="col-md-12 text-center">
+                            @Html.PagedListPager(Model, page => Url.Action("Index",
+                                    new { page, danhmucID = Request["danhmucID"], searchString = Request["searchString"] }),
+                                    PagedListRenderOptions.Classic)
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
